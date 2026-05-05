@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0f18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏡%3C/text%3E%3C/svg%3E">
+<title>Family Hub — Dashboard</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0f18;
+  color: #c8d8e8;
+  min-height: 100vh;
+  padding: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.container { max-width: 1180px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #111820 0%, #1a2535 100%);
+  border: 1px solid #1e2d3d;
+  border-radius: 16px;
+  padding: 44px 36px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(201,169,110,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-emoji { font-size: 48px; line-height: 1; margin-bottom: 12px; }
+.hero-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #c9a96e;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.hero-sub { font-size: 15px; color: #8899aa; max-width: 640px; line-height: 1.7; }
+.hero-meta {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: #556677;
+}
+.hero-meta b { color: #8899aa; font-weight: 600; }
+
+/* Section title */
+.section-title {
+  font-size: 12px;
+  color: #c9a96e;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 4px 14px;
+}
+
+/* App grid */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.app-card {
+  background: #111820;
+  border: 1px solid #1e2d3d;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+}
+.app-card.active {
+  cursor: pointer;
+  border-color: #2a4060;
+}
+.app-card.active:hover {
+  background: #1a2535;
+  border-color: #c9a96e;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(201,169,110,0.12);
+}
+.app-card.active:hover .app-emoji { transform: scale(1.1) rotate(-5deg); }
+.app-card.active:hover .app-cta { color: #c9a96e; }
+.app-card.coming {
+  cursor: default;
+  opacity: 0.55;
+  background: #0d141c;
+  border-style: dashed;
+}
+.app-emoji {
+  font-size: 42px;
+  line-height: 1;
+  margin-bottom: 14px;
+  transition: transform 0.25s ease;
+}
+.app-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #c8d8e8;
+  margin-bottom: 6px;
+}
+.app-desc {
+  font-size: 12px;
+  color: #8899aa;
+  line-height: 1.6;
+  flex: 1;
+}
+.app-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.tag.live { background: rgba(76, 175, 80, 0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
+.tag.soon { background: rgba(136, 153, 170, 0.1); color: #8899aa; border: 1px solid rgba(136,153,170,0.2); }
+.tag.cat { background: rgba(91, 141, 217, 0.12); color: #5b8dd9; border: 1px solid rgba(91,141,217,0.25); }
+.app-cta {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8899aa;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.3px;
+  transition: color 0.15s;
+}
+
+/* Badge corner */
+.badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.badge.new { background: #c9a96e; color: #000; }
+.badge.wip { background: #1a2535; color: #556677; border: 1px solid #2a4060; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  font-size: 11px;
+  color: #445566;
+  border-top: 1px solid #1a2535;
+  margin-top: 24px;
+}
+.footer a { color: #8899aa; text-decoration: none; }
+.footer a:hover { color: #c9a96e; }
+
+@media (max-width: 720px) {
+  body { padding: 14px; }
+  .hero { padding: 28px 22px; }
+  .hero-title { font-size: 24px; }
+  .hero-emoji { font-size: 38px; }
+  .app-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-emoji">🏡</div>
+    <div class="hero-title">Family Hub</div>
+    <div class="hero-sub">
+      ศูนย์รวมแอปสำหรับครอบครัว — เครื่องมือเล็ก ๆ ที่ใช้งานได้ทุกวัน
+      ทั้งวางแผนตากผ้า เช็กฝน ดูพยากรณ์อากาศ และอื่น ๆ ที่จะตามมา
+    </div>
+    <div class="hero-meta">
+      <span>📅 <b id="today">--</b></span>
+      <span>🕐 <b id="now">--</b></span>
+      <span>🌐 <b>Static site · GitHub Pages ready</b></span>
+    </div>
+  </div>
+
+  <!-- APPS -->
+  <div class="section-title">📱 แอปทั้งหมด</div>
+  <div class="app-grid">
+
+    <!-- App 1: Family Weather (LIVE) -->
+    <a href="family-weather-app.html" class="app-card active">
+      <div class="badge new">NEW</div>
+      <div class="app-emoji">☀️</div>
+      <div class="app-name">พยากรณ์อากาศครอบครัว</div>
+      <div class="app-desc">
+        เช็กอากาศ 6 จังหวัด (เชียงใหม่ · ลำพูน · ลำปาง · กรุงเทพ · สมุย · ภูเก็ต)
+        พร้อมคำแนะนำกิจกรรม: ตากผ้า · ออกกำลังกาย · ปิกนิก · เตือนร้อน
+      </div>
+      <div class="app-tags">
+        <span class="tag live">● LIVE</span>
+        <span class="tag cat">Weather</span>
+        <span class="tag cat">Daily Life</span>
+      </div>
+      <div class="app-cta">เปิดแอป →</div>
+    </a>
+
+    <!-- App 2: Coming soon placeholder -->
+    <div class="app-card coming">
+      <div class="badge wip">SOON</div>
+      <div class="app-emoji">📋</div>
+      <div class="app-name">รายการสิ่งที่ต้องทำ</div>
+      <div class="app-desc">
+        Family To-do list — แชร์ลิสต์งานบ้าน นัดหมาย และของที่ต้องซื้อกับคนในครอบครัว
+      </div>
+      <div class="app-tags">
+        <span class="tag soon">เร็ว ๆ นี้</span>
+        <span class="tag cat">Productivity</span>
+      </div>
+      <div class="app-cta">— กำลังพัฒนา —</div>
+    </div>
+
+    <!-- App 3: Coming soon placeholder -->
+    <div class="app-card coming">
+      <div class="badge wip">SOON</div>
+      <div class="app-emoji">💰</div>
+      <div class="app-name">บันทึกค่าใช้จ่าย</div>
+      <div class="app-desc">
+        Expense tracker — บันทึกค่าใช้จ่ายครอบครัว แยกหมวด ดูสรุปรายเดือน
+      </div>
+      <div class="app-tags">
+        <span class="tag soon">เร็ว ๆ นี้</span>
+        <span class="tag cat">Finance</span>
+      </div>
+      <div class="app-cta">— กำลังพัฒนา —</div>
+    </div>
+
+    <!-- App 4: Coming soon placeholder -->
+    <div class="app-card coming">
+      <div class="badge wip">SOON</div>
+      <div class="app-emoji">🍱</div>
+      <div class="app-name">เมนูอาหารประจำสัปดาห์</div>
+      <div class="app-desc">
+        Meal planner — วางเมนูล่วงหน้า สร้างรายการของที่ต้องซื้อจากเมนูอัตโนมัติ
+      </div>
+      <div class="app-tags">
+        <span class="tag soon">เร็ว ๆ นี้</span>
+        <span class="tag cat">Lifestyle</span>
+      </div>
+      <div class="app-cta">— กำลังพัฒนา —</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    🏡 Family Hub · Hosted on GitHub Pages · Built with ❤️
+  </div>
+
+</div>
+
+<script>
+// อัปเดตวันเวลาบน hero
+function updateDateTime() {
+  const now = new Date();
+  const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const days = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+  const d = now.getDate();
+  const m = months[now.getMonth()];
+  const y = now.getFullYear() + 543;
+  const dow = days[now.getDay()];
+  document.getElementById('today').textContent = `${dow}ที่ ${d} ${m} ${y}`;
+  const hh = now.getHours().toString().padStart(2,'0');
+  const mm = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('now').textContent = `${hh}:${mm} น.`;
+}
+updateDateTime();
+setInterval(updateDateTime, 30000);
+</script>
+</body>
+</html>
